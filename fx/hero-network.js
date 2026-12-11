@@ -148,7 +148,9 @@
     var x1 = o.x * cy + o.z * sy, z1 = -o.x * sy + o.z * cy;
     var cx = Math.cos(cam.rx), sx = Math.sin(cam.rx);
     var y2 = y * cx - z1 * sx, z2 = y * sx + z1 * cx;
-    var s = cam.d / (cam.d + z2), p = o.p;
+    // a point behind the camera (possible during the fly-in) gets size 0 instead of a negative size,
+    // which made canvas arc()/arcTo() throw
+    var den = cam.d + z2, s = den > 0.05 ? cam.d / den : 0, p = o.p;
     p.x = W / 2 + x1 * s * cam.U; p.y = H / 2 + y2 * s * cam.U; p.s = s; p.z = z2;
     // depth fade (near = 1, far = ~0.3) times the center-column calm zone
     var depth = Math.max(0.25, Math.min(1, 0.65 - z2 * 0.55));
@@ -210,6 +212,8 @@
     ctx.stroke();
   }
   function rrect(x, y, w, h, r) {
+    // a node shrinking during the fly-in can give a negative size; arcTo throws on a negative radius
+    w = Math.max(0, w); h = Math.max(0, h); r = Math.max(0, Math.min(r, w / 2, h / 2));
     ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
     ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
   }
