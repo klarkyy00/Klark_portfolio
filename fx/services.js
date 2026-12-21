@@ -17,7 +17,7 @@
     var cards = [], raf = 0, sy = scrollY, inView = false, F = 290, SPAN = 380, STAG = 70;
     function measure() {
       var phone = innerWidth < 760;
-      F = phone ? 170 : 290;                            // fall height (px)
+      F = phone ? 120 : 190;                            // fall height (px); shorter so falling cards never sit over settled text
       SPAN = innerHeight * (phone ? 0.36 : 0.42);       // scroll distance a card takes to fall
       STAG = phone ? 0 : 70;                            // extra scroll per column, so a row falls left to right
       var gTop = grid.getBoundingClientRect().top + scrollY;
@@ -30,7 +30,7 @@
         c.__col = cards.filter(function (o) { return o.offsetTop === c.offsetTop && o.offsetLeft < c.offsetLeft; }).length;
         c.__row = tops.indexOf(c.offsetTop);
         c.__side = i % 2 ? 1 : -1;
-        c.__rz = (7 + (i % 3) * 3) * c.__side;
+        c.__rz = (3 + (i % 3) * 2) * c.__side;
         c.__live = undefined; c.__z = undefined;
       });
     }
@@ -39,10 +39,10 @@
       var d = scrollY - sy;
       sy = Math.abs(d) < 0.5 ? scrollY : sy + d * 0.2;  // smoothed scroll so the fall glides
       cards.forEach(function (c) {
-        var k = (sy + innerHeight * 0.98 - c.__top - c.__col * STAG) / SPAN;
+        var k = (sy + innerHeight * 1.12 - c.__top - c.__col * STAG) / SPAN;   // lands by ~70% of the viewport
         k = Math.max(0, Math.min(1, k));
         var u = 1 - k * k;                              // gravity: slow at the top, fastest just before landing
-        c.style.translate = (c.__side * 26 * u).toFixed(1) + 'px ' + (-F * u).toFixed(1) + 'px';
+        c.style.translate = (c.__side * 12 * u).toFixed(1) + 'px ' + (-F * u).toFixed(1) + 'px';
         c.style.rotate = (c.__rz * u).toFixed(2) + 'deg';
         // solid almost at once: a half-transparent card over another card mixes the two texts and neither can be read
         c.style.opacity = Math.min(1, k * 7).toFixed(2);
@@ -75,10 +75,8 @@
     makeFall(sg, Array.prototype.slice.call(sg.querySelectorAll(':scope > .service-card')), {
       landed: 'agent-live',
       setup: function (c) {
-        var chip = document.createElement('span'); chip.className = 'agent-chip'; chip.setAttribute('aria-hidden', 'true');
-        chip.innerHTML = '<i></i><b class="q">Queued</b><b class="r">Running</b>';
         var scan = document.createElement('span'); scan.className = 'agent-scan'; scan.setAttribute('aria-hidden', 'true');
-        c.appendChild(chip); c.appendChild(scan);
+        c.appendChild(scan);
       }
     });
   }

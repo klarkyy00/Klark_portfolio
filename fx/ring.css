@@ -29,7 +29,12 @@ html .websites-grid.ring > .site-tile.ring-front{
 /* the ring's own caption carries the text; tiles keep only the shot + name */
 html .ring .site-info p, html .ring .site-url{ display: none; }
 /* one line each on the tiles (full title is in the caption), so all three rings get the same tile size */
-html .ring .site-info h3, html .ring .site-info .site-type{ white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+html .ring .site-info .site-type{ display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+/* titles get two lines (were cut to one); fixed 2-line box keeps every tile the same height */
+html .ring .site-info h3{ display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.25; min-height: 2.5em; max-width: 100%; }
+html .websites-grid.ring > .site-tile.ring-extra{ display: none; }
+.ring-skip{ display: inline-flex; align-items: center; min-height: 44px; color: var(--accent2); font-weight: 700; text-decoration: none; }
+.ring-skip:hover{ text-decoration: underline; }
 html .ring .site-info{ min-width: 0; }
 /* ambient: soft light pool under the ring */
 .ring-floor{
@@ -44,7 +49,8 @@ html .ring .site-info{ min-width: 0; }
 .ring-title{ margin: 0; font-size: 1.45rem; font-weight: 800; color: #f1f5f9; text-wrap: balance; }
 .ring-desc{ margin: 0 0 8px; color: var(--muted); font-size: .95rem; text-wrap: pretty; }
 .ring-open{ display: inline-flex; align-items: center; gap: 6px; min-height: 44px; }
-.ring-hint{ margin: 14px 0 0; font-size: .78rem; color: var(--muted); opacity: .7; }
+.ring-hint{ margin: 10px 0 0; font-size: .78rem; color: var(--muted); }
+.ring-hint > span{ opacity: .7; }
 @media (max-width: 760px){
   .ring-stage{ gap: 14px; min-height: 520px; }
   .ring-view{ perspective: 1200px; padding-bottom: 22px; }
@@ -53,7 +59,7 @@ html .ring .site-info{ min-width: 0; }
 }
 @media (max-height: 700px) and (min-width: 761px){
   .ring-view{ padding-bottom: 18px; }
-  .ring-hint{ display: none; }
+  .ring-hint > span{ display: none; }
 }
 
 /* featured projects ring: workflow screenshots read best from the top-left */

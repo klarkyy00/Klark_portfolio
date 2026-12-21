@@ -48,7 +48,7 @@
   }
   function frame() {
     raf = 0;
-    var line = innerHeight * 0.74 - sec.getBoundingClientRect().top;   // reading line, in section coordinates
+    var line = innerHeight * 0.86 - sec.getBoundingClientRect().top;   // reading line (lower = words light before you reach them)
     var n = lit;
     while (n < words.length && ys[n] <= line) n++;
     while (n > 0 && ys[n - 1] > line) n--;

@@ -6,7 +6,7 @@
   'use strict';
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduce || !(window.CSS && CSS.supports('transform-style', 'preserve-3d'))) return;
-  var NAV = 58, RINGS = [];
+  var NAV = 58, RINGS = [], MAX = 5;
 
   function makeRing(o) {
     var tiles = o.tiles, N = tiles.length, grid = o.grid;
@@ -18,8 +18,8 @@
     var cap = document.createElement('div'); cap.className = 'ring-caption'; cap.setAttribute('aria-live', 'polite');
     cap.innerHTML = '<div class="ring-cap-inner"><span class="ring-count"></span><span class="ring-type"></span>' +
       '<h3 class="ring-title"></h3><p class="ring-desc"></p>' +
-      '<a class="hero-cta primary ring-open"></a></div>' +
-      '<div class="ring-rail" aria-hidden="true"><i></i></div><p class="ring-hint" aria-hidden="true">Scroll<span class="ring-keys"> or use ← →</span> to turn the ring</p>';
+      '<a class="hero-cta ghost ring-open"></a></div>' +
+      '<div class="ring-rail" aria-hidden="true"><i></i></div><p class="ring-hint"><span aria-hidden="true">Scroll<span class="ring-keys"> or use ← →</span> to turn the ring · </span><a class="ring-skip" href="#">Skip to the next section ↓</a></p>';
     var bg = document.createElement('div'); bg.className = 'ring-bg'; bg.setAttribute('aria-hidden', 'true');
     bg.innerHTML = '<div class="ring-bg-l"></div><div class="ring-bg-l"></div>';
     var bgL = bg.children, bgOn = 0, bgSrc = '';
@@ -31,6 +31,15 @@
         elDesc = cap.querySelector('.ring-desc'), elOpen = cap.querySelector('.ring-open'), capInner = cap.querySelector('.ring-cap-inner'), rail = cap.querySelector('.ring-rail i');
     if (o.external) { elOpen.target = '_blank'; elOpen.rel = 'noopener'; }
     if (o.onOpen) elOpen.addEventListener('click', function (e) { e.preventDefault(); o.onOpen(front); });
+    cap.querySelector('.ring-skip').addEventListener('click', function (e) {   // jump past the pinned ring
+      e.preventDefault(); var y = track.getBoundingClientRect().bottom + scrollY - NAV;
+      window.scrollTo({ top: y, behavior: 'auto' });
+      var nx = track.nextElementSibling; while (nx && !nx.offsetHeight) nx = nx.nextElementSibling;
+      if (!nx) return;                                                   // keyboard users continue from where they jumped to
+      var f = nx.matches('a,button') ? nx : nx.querySelector('a,button,[tabindex]');
+      if (!f) { if (!nx.hasAttribute('tabindex')) nx.setAttribute('tabindex', '-1'); f = nx; }
+      f.focus({ preventScroll: true });
+    });
 
     var STEP = 360 / N, ZP = 120, ZS = 0.16, R = 0, stepPx = 0, trackTop = 0, travel = 1;
     var cur = 0, target = 0, started = false, raf = 0, front = -1, inView = false, intro = 0, introDone = false;
@@ -171,6 +180,7 @@
     function layout() { var s = want(); apply(s.w, s.fit); }
     RINGS.push({ want: want, apply: apply });
     layout(); setFront(0);   // the shared pass below measures the real caption heights
+    return { goTo: goTo, tiles: tiles };
   }
 
   /* ---------- tile sections (Websites, Dashboards) ---------- */
@@ -179,6 +189,8 @@
     if (!grid) return;
     var tiles = Array.prototype.slice.call(grid.querySelectorAll(':scope > .site-tile'));
     tiles.forEach(function (t) { t.classList.remove('is-more', 'reveal'); });
+    tiles.slice(MAX).forEach(function (t) { t.classList.add('ring-extra'); });   // 5 stops per ring (page was 54% rings)
+    tiles = tiles.slice(0, MAX);
     grid.classList.remove('has-more', 'more-open');
     var more = grid.nextElementSibling; if (more && more.classList.contains('show-more-row')) more.remove();
     var info = tiles.map(function (t) {
@@ -199,7 +211,7 @@
   (function () {
     var wrap = document.getElementById('cardWrap'), zone = document.querySelector('.projects-zone'), filter = document.getElementById('filterNav');
     if (!wrap || !zone || !filter) return;
-    var cards = Array.prototype.slice.call(wrap.querySelectorAll(':scope > .card')).slice(0, 8);   // the page's featured order (index.html puts these first)
+    var cards = Array.prototype.slice.call(wrap.querySelectorAll(':scope > .card')).slice(0, MAX);   // the page's featured order (index.html puts these first)
     var grid = document.createElement('div'); grid.className = 'websites-grid ring-projects';
     var info = [], tiles = [];
     cards.forEach(function (c) {
@@ -217,12 +229,13 @@
       a.querySelector('.site-type').textContent = q('.card-tag');
       a.querySelector('h3').textContent = q('.card-title');
       grid.appendChild(a); tiles.push(a);
-      info.push({ href: '#' + c.id, img: new URL(src, location.href).href, type: q('.card-tag'), title: q('.card-title'), desc: result });
+      var kick = c.dataset.outcome || q('.card-tag'); a.querySelector('.site-type').textContent = kick;
+      info.push({ href: '#' + c.id, img: new URL(src, location.href).href, type: kick, title: q('.card-title'), desc: result });
     });
     var head = zone.querySelector('.projects-head');
     var mount = document.createElement('div'); zone.insertBefore(mount, filter);
-    makeRing({ section: zone, grid: grid, mount: mount, tiles: tiles, info: info, openLabel: 'Read the case study', external: false, hold: 0.6,
-      onOpen: function (i) { openCase(cards[i]); } });
+    var api = makeRing({ section: zone, grid: grid, mount: mount, tiles: tiles, info: info, openLabel: 'Read the case study', external: false, hold: 0.6,
+      onOpen: function (i) { openCase(cards[i], i); } });
     mount.remove();
 
     // the full list stays below, collapsed: featured cases are already on the ring
@@ -234,7 +247,11 @@
     var label = document.createElement('p'); label.className = 'ring-list-label'; label.textContent = 'All projects, by platform';
     zone.insertBefore(label, filter);
 
-    function openCase(card) {
+    function openCase(card, i) {
+      if (window.openCaseSolo) {
+        window.openCaseSolo(card, { label: 'Back to featured projects', onBack: function () { if (api) { api.goTo(i, false); api.tiles[i].focus({ preventScroll: true }); } } });
+        return;
+      }
       if (!wrap.classList.contains('more-open')) { wrap.classList.add('more-open'); if (row && row.parentNode) row.remove(); }
       if (card.classList.contains('hidden')) { var allBtn = filter.querySelector('[data-filter="all"]'); if (allBtn) allBtn.click(); }
       if (!card.classList.contains('open')) { var h = card.querySelector('.card-head'); if (h) h.click(); }

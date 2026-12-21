@@ -1430,10 +1430,9 @@ main#content{ overflow-x:clip; }   /* lets the FAQ slide past its column without
 @media (prefers-reduced-motion: no-preference){
   @supports ((animation-timeline: view()) and (animation-range: entry)){
     @keyframes faq-slide{
-      cover 0%{ opacity:0; translate:calc(var(--dir) * var(--far)) 0; rotate:y calc(var(--dir) * -16deg); }
-      cover 32%{ opacity:1; translate:0 0; rotate:y 0deg; }
-      cover 70%{ opacity:1; translate:0 0; rotate:y 0deg; }
-      cover 100%{ opacity:.25; translate:calc(var(--dir) * var(--far) * -.45) 0; rotate:y calc(var(--dir) * 10deg); }
+      cover 0%{ opacity:0; translate:0 18px; }
+      cover 22%{ opacity:1; translate:0 0; }
+      cover 100%{ opacity:1; translate:0 0; }
     }
     .faq-section{ perspective:1400px; }
     .faq-section > .faq-item{
@@ -1596,8 +1595,40 @@ html.fx-motion .top-nav.fx-nav-scrolled::after{ animation:none; }
   -webkit-background-clip:text; background-clip:text; color:transparent; -webkit-text-fill-color:transparent;
   transform:translateY(calc(var(--mt-in) + var(--mt-sc,0%))) rotate(var(--mt-r,0deg)); transform-origin:0 100%; will-change:transform; /* own layer, else Chrome drops mid-move clipped words */
   transition:--mt-in .9s cubic-bezier(.16,.84,.24,1); }
+/* ===== 2026-12-21 impeccable critique fixes ===== */
+.mid-cta{ display:flex; flex-wrap:wrap; gap:12px 16px; align-items:center; justify-content:center; text-align:center; color:var(--text-secondary); margin:8px auto 48px; padding:0 16px; }
+#cardWrap.has-more:not(.more-open):not(.filtered) > .card.is-more.case-solo{ display:block !important; }
+.case-back{ display:inline-flex; align-items:center; min-height:44px; margin:14px 16px 0; padding:0 16px; border-radius:12px; border:1px solid var(--border); background:rgba(14,16,36,.85); color:var(--accent2); font:inherit; font-size:.92rem; font-weight:700; cursor:pointer; }
+.case-back:hover{ border-color:var(--accent2); }
+.agent-chip{ display:none !important; }   /* "Queued/Running" read as system status */
+.about-section .hl{ background-image:linear-gradient(90deg,rgba(34,211,238,.14),rgba(139,92,246,.18)); background-position:left center; background-size:0% 100%; }   /* marker, not an underline that looks like a link */
+.about-section .hl.on, .about-section.rd-static .hl{ background-size:100% 100%; }
+.booking-fallback .inline-link, .footer-links .inline-link, .about-section .inline-link{ padding-top:12px; padding-bottom:12px; }   /* 44px hit area, no layout change */
+#aiAskInput{ min-height:44px; }
+.booking-frame-wrap.cal-open{ position:relative; min-height:650px; }
+.booking-frame-wrap.cal-open iframe{ opacity:0; transition:opacity .45s ease; }
+.booking-frame-wrap.cal-ready iframe{ opacity:1; }
+.cal-loading{ position:absolute; inset:0; z-index:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; color:var(--text-secondary); font-weight:600;
+  background:linear-gradient(180deg, var(--panel) 0%, var(--panel2) 100%); transition:opacity .45s ease; }
+.booking-frame-wrap.cal-ready .cal-loading{ opacity:0; pointer-events:none; }
+.cal-spin{ width:34px; height:34px; border-radius:50%; border:3px solid rgba(34,211,238,.2); border-top-color:#22d3ee; animation:cal-spin .9s linear infinite; }
+@keyframes cal-spin{ to{ transform:rotate(360deg); } }
+@media (prefers-reduced-motion: reduce){ .cal-spin{ animation:none; } }
+html body #klark-chat-launcher{ transition:opacity .25s ease, transform .25s ease; }
+html.ask-on body:not(:has(#klark-chat-window.open)) #klark-chat-launcher{ opacity:0; transform:scale(.85); pointer-events:none; }
+#klark-chat-window .klark-book{ margin-left:auto; padding:7px 11px; border-radius:9px; background:#22d3ee; color:#080914; font:700 12px/1 Arial,sans-serif; text-decoration:none; white-space:nowrap; }
+#klark-chat-window .klark-book + .klark-close{ margin-left:8px; }
+#klark-chat-window .klark-quick .klark-quick-book{ background:#22d3ee; color:#080914; border-color:#22d3ee; font-weight:700; }
+.m-book{ display:none; }
+@media (max-width:760px){
+  .m-book{ display:flex; position:fixed; left:12px; right:86px; bottom:14px; z-index:900; min-height:54px; align-items:center; justify-content:center; border-radius:15px;
+    font-weight:800; color:#fff; text-decoration:none; background:linear-gradient(90deg,#7c3aed,#4f46e5,#2563eb); box-shadow:0 14px 30px -10px rgba(124,58,237,.85);
+    transform:translateY(160%); transition:transform .32s cubic-bezier(.16,1,.3,1); }
+  html.mbar .m-book{ transform:none; }
+}
+@media (max-width:760px) and (prefers-reduced-motion: reduce){ .m-book{ transition:none; } }
 </style>
-<link rel="stylesheet" href="fx/ring.css?v=20261126d">
+<link rel="stylesheet" href="fx/ring.css?v=20261221">
 </head>
 <body id="top">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol><symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 17v4M17 19h4"/></symbol><symbol id="i-cpu" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M19 9h3M19 15h3M2 9h3M2 15h3"/></symbol><symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></symbol><symbol id="i-flame" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol><symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 2v20M4.93 7l14.14 10M4.93 17L19.07 7"/><path d="m9 4 3 2 3-2M9 20l3-2 3 2"/></symbol><symbol id="i-pointer" viewBox="0 0 24 24"><path d="M4 4l7.07 17 2.51-7.39L21 11.07z"/></symbol><symbol id="i-bot" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4M8 16h.01M16 16h.01"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol><symbol id="i-video" viewBox="0 0 24 24"><path d="m22 8-6 4 6 4V8z"/><rect x="2" y="6" width="14" height="12" rx="2"/></symbol><symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></symbol><symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5M12 3v12"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol><symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></symbol><symbol id="i-volume" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14"/></symbol><symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></symbol><symbol id="i-phone" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></symbol><symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></symbol><symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol><symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></symbol><symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol></defs></svg>
@@ -1631,7 +1662,6 @@ html.fx-motion .top-nav.fx-nav-scrolled::after{ animation:none; }
       <a href="#websites" data-target="websites">Websites</a>
       <a href="#about" data-target="about">About</a>
       <a href="#services" data-target="services">Services</a>
-      <a href="#certs" data-target="certs">Certifications</a>
       <a href="#contact" data-target="contact">Contact</a>
       <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navPanel">Menu</button>
       <a class="nav-cta" href="#book">Book<span class="cta-long"> a Call</span></a>
@@ -1639,7 +1669,7 @@ html.fx-motion .top-nav.fx-nav-scrolled::after{ animation:none; }
   </div>
   <div class="nav-panel" id="navPanel" hidden>
     <a href="#projects">Projects</a><a href="#dashboards">Dashboards</a><a href="#websites">Websites</a><a href="#about">About</a>
-    <a href="#services">Services</a><a href="#certs">Certifications</a><a href="#contact">Contact</a>
+    <a href="#services">Services</a><a href="#contact">Contact</a>
   </div>
 </nav>
 
@@ -1677,15 +1707,14 @@ html.fx-motion .top-nav.fx-nav-scrolled::after{ animation:none; }
     <button type="button" data-ask="Which client projects have you delivered?">Client projects</button>
   </div>
 
-  <p class="hint">Scroll to browse my projects, then <span>open any case study</span> for the full workflow</p>
 </div>
 
 <div class="stats-strip">
   <div class="stats-grid">
-    <div class="stat"><div class="stat-num" data-target="28">28</div><div class="stat-label">Projects built &amp; documented</div></div>
-    <div class="stat"><div class="stat-num" data-target="3">3</div><div class="stat-label">Platforms certified</div></div>
-    <div class="stat"><div class="stat-num" data-target="2">2</div><div class="stat-label">Client projects delivered</div></div>
-    <div class="stat"><div class="stat-num" data-target="6" data-suffix="+">6+</div><div class="stat-label">Years running live SCADA systems</div></div>
+    <div class="stat"><div class="stat-num" data-target="17" data-count="auto">17</div><div class="stat-label">Automations built &amp; documented</div></div>
+    <div class="stat"><div class="stat-num" data-target="12" data-count="web">12</div><div class="stat-label">Websites designed &amp; built</div></div>
+    <div class="stat"><div class="stat-num" data-target="3">3</div><div class="stat-label">Platform trainings completed</div></div>
+    <div class="stat"><div class="stat-num" data-target="6" data-suffix="+">6+</div><div class="stat-label">Years running 24/7 airport systems</div></div>
   </div>
 </div>
 
@@ -1695,51 +1724,51 @@ html.fx-motion .top-nav.fx-nav-scrolled::after{ animation:none; }
       <span class="badge">n8n</span>
       <span class="badge">Make.com</span>
       <span class="badge">Zapier</span>
-      <span class="badge">Anthropic Claude</span>
-      <span class="badge">Gemini / Ollama AI</span>
-      <span class="badge">Prompt Engineering</span>
-      <span class="badge">REST APIs & Webhooks</span>
-      <span class="badge">JSON / Data Parsing</span>
+      <span class="badge">Claude AI</span>
+      <span class="badge">Gemini AI</span>
+      <span class="badge">Calendly</span>
+      <span class="badge">Gmail</span>
+      <span class="badge">Google Sheets</span>
       <span class="badge">Google Workspace</span>
-      <span class="badge">Slack / Gmail API</span>
+      <span class="badge">Instagram / ManyChat</span>
       <span class="badge">HubSpot CRM</span>
       <span class="badge">HighLevel CRM</span>
       <span class="badge">CRM Automation</span>
       <span class="badge">Airtable</span>
-      <span class="badge">SCADA Monitoring</span>
-      <span class="badge">JavaScript</span>
+      <span class="badge">Slack</span>
+      <span class="badge">WhatsApp</span>
       <span class="badge">n8n</span>
       <span class="badge">Make.com</span>
       <span class="badge">Zapier</span>
-      <span class="badge">Anthropic Claude</span>
-      <span class="badge">Gemini / Ollama AI</span>
-      <span class="badge">Prompt Engineering</span>
-      <span class="badge">REST APIs & Webhooks</span>
-      <span class="badge">JSON / Data Parsing</span>
+      <span class="badge">Claude AI</span>
+      <span class="badge">Gemini AI</span>
+      <span class="badge">Calendly</span>
+      <span class="badge">Gmail</span>
+      <span class="badge">Google Sheets</span>
       <span class="badge">Google Workspace</span>
-      <span class="badge">Slack / Gmail API</span>
+      <span class="badge">Instagram / ManyChat</span>
       <span class="badge">HubSpot CRM</span>
       <span class="badge">HighLevel CRM</span>
       <span class="badge">CRM Automation</span>
       <span class="badge">Airtable</span>
-      <span class="badge">SCADA Monitoring</span>
-      <span class="badge">JavaScript</span>
+      <span class="badge">Slack</span>
+      <span class="badge">WhatsApp</span>
       <span class="badge">n8n</span>
       <span class="badge">Make.com</span>
       <span class="badge">Zapier</span>
-      <span class="badge">Anthropic Claude</span>
-      <span class="badge">Gemini / Ollama AI</span>
-      <span class="badge">Prompt Engineering</span>
-      <span class="badge">REST APIs & Webhooks</span>
-      <span class="badge">JSON / Data Parsing</span>
+      <span class="badge">Claude AI</span>
+      <span class="badge">Gemini AI</span>
+      <span class="badge">Calendly</span>
+      <span class="badge">Gmail</span>
+      <span class="badge">Google Sheets</span>
       <span class="badge">Google Workspace</span>
-      <span class="badge">Slack / Gmail API</span>
+      <span class="badge">Instagram / ManyChat</span>
       <span class="badge">HubSpot CRM</span>
       <span class="badge">HighLevel CRM</span>
       <span class="badge">CRM Automation</span>
       <span class="badge">Airtable</span>
-      <span class="badge">SCADA Monitoring</span>
-      <span class="badge">JavaScript</span>
+      <span class="badge">Slack</span>
+      <span class="badge">WhatsApp</span>
     </div>
   </div>
 </div>
@@ -1749,7 +1778,6 @@ html.fx-motion .top-nav.fx-nav-scrolled::after{ animation:none; }
 <div class="projects-head"><h2>Projects</h2><p>Automations I&#39;ve built for clients and for myself. Open any card to see the problem, what I built and the result.</p></div>
 <div class="filter-nav" id="filterNav">
   <button class="filter-btn active" data-filter="all">All <span class="filter-count">(29)</span></button>
-  <button class="filter-btn" data-filter="web">Websites <span class="filter-count">(12)</span></button>
   <button class="filter-btn" data-filter="client">Client Work <span class="filter-count">(3)</span></button>
   <button class="filter-btn" data-filter="n8n">n8n <span class="filter-count">(14)</span></button>
   <button class="filter-btn" data-filter="make">Make.com <span class="filter-count">(2)</span></button>
@@ -1763,7 +1791,7 @@ html.fx-motion .top-nav.fx-nav-scrolled::after{ animation:none; }
     <div class="card-head has-body">
       <div class="head-left">
         <span class="card-tag">n8n · Scheduling · AI Extraction</span>
-        <h2 class="card-title">Advanced Appointment Setter</h2>
+        <h3 class="card-title">Advanced Appointment Setter</h3>
         <div class="case-strip"><div><b>Problem</b>Booking requests meant back-and-forth emails to find a free slot, plus a risk of double-booking.</div><div><b>What I built</b>Jotform feeds Gemini, which reads the request; n8n checks Google Calendar, then books the slot or offers 3 alternative times, logging everything to Airtable and Sheets.</div><div class="case-result"><b>Result</b>Customers are booked or offered alternatives instantly, 24/7, with no double-booking. Any failure emails the admin instead of losing the request.</div></div>
       </div>
       <div class="chevron">⌄</div>
@@ -1834,7 +1862,7 @@ html.fx-motion .top-nav.fx-nav-scrolled::after{ animation:none; }
     <div class="card-head has-body">
       <div class="head-left">
         <span class="card-tag">n8n · E-Commerce · Fulfillment</span>
-        <h2 class="card-title">E-Commerce Order Processing</h2>
+        <h3 class="card-title">E-Commerce Order Processing</h3>
       </div>
       <div class="chevron">⌄</div>
     </div>
@@ -1887,7 +1915,7 @@ html.fx-motion .top-nav.fx-nav-scrolled::after{ animation:none; }
     <div class="card-head has-body">
       <div class="head-left">
         <span class="card-tag">n8n · Finance · Collections</span>
-        <h2 class="card-title">Invoice & Payment Automation</h2>
+        <h3 class="card-title">Invoice & Payment Automation</h3>
       </div>
       <div class="chevron">⌄</div>
     </div>
@@ -1944,11 +1972,11 @@ html.fx-motion .top-nav.fx-nav-scrolled::after{ animation:none; }
   </div>
 
   <!-- 4: Lead Gen -->
-  <div class="card" data-id="c4" data-platform="n8n">
+  <div class="card" data-id="c4" data-outcome="Inbound sales · every lead scored and answered" data-platform="n8n">
     <div class="card-head has-body">
       <div class="head-left">
         <span class="card-tag">n8n · Sales · AI Qualification</span>
-        <h2 class="card-title">Lead Generation & Sales Automation Pipeline</h2>
+        <h3 class="card-title">Lead Generation & Sales Automation Pipeline</h3>
         <div class="case-strip"><div><b>Problem</b>Every inbound sales email had to be read and sorted by hand before anyone followed up.</div><div><b>What I built</b>Gmail feeds a local Llama 3.2 model that scores each lead 1-10 on budget, authority, need and timing, then routes it to HubSpot, Slack and a tiered auto-reply.</div><div class="case-result"><b>Result</b>Every lead is scored, logged and answered with no manual triage, and the AI runs on local hardware at zero cloud cost.</div></div>
       </div>
       <div class="chevron">⌄</div>
@@ -2029,7 +2057,7 @@ html.fx-motion .top-nav.fx-nav-scrolled::after{ animation:none; }
     <div class="card-head has-body">
       <div class="head-left">
         <span class="card-tag">n8n · Media · AI Video</span>
-        <h2 class="card-title">Veo AI Video Generator: Auto-Post to YouTube & Facebook</h2>
+        <h3 class="card-title">Veo AI Video Generator: Auto-Post to YouTube & Facebook</h3>
       </div>
       <div class="chevron">⌄</div>
     </div>
@@ -2107,7 +2135,7 @@ html.fx-motion .top-nav.fx-nav-scrolled::after{ animation:none; }
     <div class="card-head has-body">
       <div class="head-left">
         <span class="card-tag">Make.com · Sales · AI Qualification</span>
-        <h2 class="card-title">Lead Capture & AI Qualification: Gmail → Google Sheets</h2>
+        <h3 class="card-title">Lead Capture & AI Qualification: Gmail → Google Sheets</h3>
       </div>
       <div class="chevron">⌄</div>
     </div>
@@ -2147,7 +2175,7 @@ html.fx-motion .top-nav.fx-nav-scrolled::after{ animation:none; }
     <div class="card-head has-body">
       <div class="head-left">
         <span class="card-tag">Make.com · Customer Support · Growth</span>
-        <h2 class="card-title">Fearless: Customer Support & Growth Automation</h2>
+        <h3 class="card-title">Fearless: Customer Support & Growth Automation</h3>
       </div>
       <div class="chevron">⌄</div>
     </div>
@@ -2201,7 +2229,7 @@ html.fx-motion .top-nav.fx-nav-scrolled::after{ animation:none; }
     <div class="card-head has-body">
       <div class="head-left">
         <span class="card-tag">Zapier · CRM · Client Management</span>
-        <h2 class="card-title">Client Pipeline Automation</h2>
+        <h3 class="card-title">Client Pipeline Automation</h3>
       </div>
       <div class="chevron">⌄</div>
     </div>
@@ -2244,12 +2272,12 @@ html.fx-motion .top-nav.fx-nav-scrolled::after{ animation:none; }
   </div>
 
   <!-- 9: Sales Tracker -->
-  <div class="card" data-id="c9" data-platform="n8n" data-client="client">
+  <div class="card" data-id="c9" data-outcome="Coaching business · every sales call logged, zero manual entry" data-platform="n8n" data-client="client">
     <div class="card-head has-body">
       <div class="head-left">
         <span class="card-tag">n8n · Sales Analytics · Dashboard</span>
         <span class="card-tag" style="background:rgba(34,211,238,0.22); color:var(--accent2); margin-left:6px;">✓ Real Client Project</span>
-        <h2 class="card-title">Automated Sales Call Tracker & Dashboard</h2>
+        <h3 class="card-title">Automated Sales Call Tracker & Dashboard</h3>
         <div class="case-strip"><div><b>Problem</b>Sales calls were logged by hand, so show rates and close rates were always out of date.</div><div><b>What I built</b>About 10 small n8n workflows: Calendly booking, Google Meet recording, Gemini transcript and call outcome, a notes doc and a live dashboard.</div><div class="case-result"><b>Result</b>Every sales call is logged, summarised and counted with zero manual entry. Calls with no transcript after 24 hours get flagged instead of forgotten.</div></div>
       </div>
       <div class="chevron">⌄</div>
@@ -2313,7 +2341,7 @@ html.fx-motion .top-nav.fx-nav-scrolled::after{ animation:none; }
     <div class="card-head has-body">
       <div class="head-left">
         <span class="card-tag">n8n · AI Agent · Job Search · Live dashboard</span>
-        <h2 class="card-title">Job Optimizer Agent</h2>
+        <h3 class="card-title">Job Optimizer Agent</h3>
       </div>
       <div class="chevron">⌄</div>
     </div>
@@ -2360,12 +2388,12 @@ html.fx-motion .top-nav.fx-nav-scrolled::after{ animation:none; }
   </div>
 
   <!-- 11: Recruiting Tracker -->
-  <div class="card" data-id="c11" data-platform="n8n" data-client="client">
+  <div class="card" data-id="c11" data-outcome="Recruiting · every applicant scored the same way" data-platform="n8n" data-client="client">
     <div class="card-head has-body">
       <div class="head-left">
         <span class="card-tag">n8n · Recruiting · AI Interview Scoring</span>
         <span class="card-tag" style="background:rgba(34,211,238,0.22); color:var(--accent2); margin-left:6px;">✓ Real Client Project</span>
-        <h2 class="card-title">Automated Recruiting Tracker & Interview Scoring</h2>
+        <h3 class="card-title">Automated Recruiting Tracker & Interview Scoring</h3>
         <div class="case-strip"><div><b>Problem</b>Candidates were tracked in a spreadsheet by hand, and someone re-listened to every interview to write a summary.</div><div><b>What I built</b>Jotform applications feed a live sheet; Fireflies transcripts are scored by Claude (1-10, a recommendation, strengths and concerns); a two-tab dashboard.</div><div class="case-result"><b>Result</b>Applicants appear within seconds, every interview is scored the same way, and a person still makes the hiring call.</div></div>
       </div>
       <div class="chevron">⌄</div>
@@ -2419,7 +2447,7 @@ html.fx-motion .top-nav.fx-nav-scrolled::after{ animation:none; }
       <div class="head-left">
         <span class="card-tag">n8n · Lead Tracking · In Progress</span>
         <span class="card-tag" style="background:rgba(34,211,238,0.22); color:var(--accent2); margin-left:6px;">✓ Real Client Project</span>
-        <h2 class="card-title">Instagram DM Lead Tracking & Booking Matching</h2>
+        <h3 class="card-title">Instagram DM Lead Tracking & Booking Matching</h3>
         <div class="case-strip"><div><b>Problem</b>Instagram DM leads and Calendly bookings lived in two separate places, so nobody could see which DMs turned into calls.</div><div><b>What I built</b>ManyChat tag capture, a DM conversation logger, Calendly matching by Instagram handle, follow-up and daily update workflows, and a dashboard.</div><div class="case-result"><b>Result</b>One view from first DM to booked call. The core workflows are built; the ManyChat side is being finished now.</div></div>
       </div>
       <div class="chevron">⌄</div>
@@ -2468,7 +2496,7 @@ html.fx-motion .top-nav.fx-nav-scrolled::after{ animation:none; }
     <div class="card-head has-body">
       <div class="head-left">
         <span class="card-tag">n8n · Customer Support · AI Triage</span>
-        <h2 class="card-title">Support Inbox → AI Triage</h2>
+        <h3 class="card-title">Support Inbox → AI Triage</h3>
         <div class="case-strip"><div><b>Problem</b>Every support email had to be read, sorted and answered from scratch.</div><div><b>What I built</b>Three n8n workflows: Gemini sorts each email into 1 of 6 categories and drafts a reply; a person approves it in Airtable; flagged emails go to Slack.</div><div class="case-result"><b>Result</b>A ready draft waits for every email, and the AI never sends anything without a person approving it.</div></div>
       </div>
       <div class="chevron">⌄</div>
@@ -2568,11 +2596,11 @@ html.fx-motion .top-nav.fx-nav-scrolled::after{ animation:none; }
   </div>
 
   <!-- 25: Website Opportunity Finder: AI Audit → CRM → Outreach -->
-  <div class="card" id="case-c25" data-id="c25" data-platform="n8n">
+  <div class="card" id="case-c25" data-id="c25" data-outcome="My lead engine · finds and audits prospects every weekday" data-platform="n8n">
     <div class="card-head has-body">
       <div class="head-left">
         <span class="card-tag">n8n · Lead Generation · AI Audit · Outreach</span>
-        <h2 class="card-title">Website Opportunity Finder: AI Audit → CRM → Outreach</h2>
+        <h3 class="card-title">Website Opportunity Finder: AI Audit → CRM → Outreach</h3>
         <div class="case-strip"><div><b>Problem</b>Finding local businesses that need a better website meant hours of searching maps and checking sites one by one.</div><div><b>What I built</b>Six n8n workflows: find businesses on OpenStreetMap, have AI audit each website, save good leads to Google Sheets, Slack and HubSpot, then queue, send, track and follow up a personal email.</div><div class="case-result"><b>Result</b>Live and running on its own every weekday since October 2026. One test run found 81 dentists, audited 10 sites, saved 10 leads (6 with an email) and created or updated 10 HubSpot companies.</div></div>
       </div>
       <div class="chevron">⌄</div>
@@ -2657,11 +2685,11 @@ html.fx-motion .top-nav.fx-nav-scrolled::after{ animation:none; }
   </div>
 
   <!-- 26: AI Chat Assistant for This Website -->
-  <div class="card" id="case-c26" data-id="c26" data-platform="n8n">
+  <div class="card" id="case-c26" data-id="c26" data-outcome="This website · answers visitor questions 24/7" data-platform="n8n">
     <div class="card-head has-body">
       <div class="head-left">
         <span class="card-tag">n8n · AI Chat Assistant · Lead Capture</span>
-        <h2 class="card-title">AI Chat Assistant for This Website</h2>
+        <h3 class="card-title">AI Chat Assistant for This Website</h3>
         <div class="case-strip"><div><b>Problem</b>Visitors have questions at any hour, and a contact form alone loses the people who are not ready to fill it in.</div><div><b>What I built</b>The chat in the corner of this page. An n8n workflow answers from a fixed set of business facts with an AI model; a second workflow sends chat leads to Slack and HubSpot.</div><div class="case-result"><b>Result</b>Live on this site since October 2026. Try the chat button in the bottom-right corner.</div></div>
       </div>
       <div class="chevron">⌄</div>
@@ -2723,7 +2751,7 @@ html.fx-motion .top-nav.fx-nav-scrolled::after{ animation:none; }
     <div class="card-head has-body">
       <div class="head-left">
         <span class="card-tag">n8n · Video · AI</span>
-        <h2 class="card-title">Reels Maker: Long Video → Captioned Vertical Reels</h2>
+        <h3 class="card-title">Reels Maker: Long Video → Captioned Vertical Reels</h3>
         <div class="case-strip"><div><b>Problem</b>Turning one long video into short vertical clips with captions takes hours of editing for every video.</div><div><b>What I built</b>Drop a long video into a folder. A script transcribes it, an AI picks the best 30–60 second moments, and ffmpeg renders 1080×1920 reels with word-by-word captions. An n8n workflow posts the result to Slack.</div><div class="case-result"><b>Result</b>Hands-off: the folder watcher starts with my PC, and every finished batch (or failure) shows up in Slack.</div></div>
       </div>
       <div class="chevron">⌄</div>
@@ -2776,7 +2804,7 @@ html.fx-motion .top-nav.fx-nav-scrolled::after{ animation:none; }
     <div class="card-head has-body">
       <div class="head-left">
         <span class="card-tag">n8n · WhatsApp · AI Agent · CRM</span>
-        <h2 class="card-title">WhatsApp AI Auto-Reply + Mini CRM</h2>
+        <h3 class="card-title">WhatsApp AI Auto-Reply + Mini CRM</h3>
         <div class="case-strip"><div><b>Problem</b>Small businesses answer the same WhatsApp questions all day and lose track of who asked what.</div><div><b>What I built</b>One n8n workflow: every incoming message updates a contact in a 3-table CRM, an AI agent answers from the business’s FAQ table and saves lead details it learns, and every reply is logged.</div><div class="case-result"><b>Result</b>Built and validated in n8n. Not live yet: it needs a WhatsApp Business account connected to go live.</div></div>
       </div>
       <div class="chevron">⌄</div>
@@ -2836,7 +2864,7 @@ html.fx-motion .top-nav.fx-nav-scrolled::after{ animation:none; }
     <div class="card-head has-body">
       <div class="head-left">
         <span class="card-tag">Website · Iced coffee café 3D scroll story</span>
-        <h2 class="card-title">Coldline</h2>
+        <h3 class="card-title">Coldline</h3>
       </div>
       <div class="chevron">⌄</div>
     </div>
@@ -2876,7 +2904,7 @@ html.fx-motion .top-nav.fx-nav-scrolled::after{ animation:none; }
     <div class="card-head has-body">
       <div class="head-left">
         <span class="card-tag">Website · Luxury watch 3D scroll story</span>
-        <h2 class="card-title">Submariner Concept</h2>
+        <h3 class="card-title">Submariner Concept</h3>
       </div>
       <div class="chevron">⌄</div>
     </div>
@@ -2916,7 +2944,7 @@ html.fx-motion .top-nav.fx-nav-scrolled::after{ animation:none; }
     <div class="card-head has-body">
       <div class="head-left">
         <span class="card-tag">Website · Keyboard product launch</span>
-        <h2 class="card-title">Vibetyper</h2>
+        <h3 class="card-title">Vibetyper</h3>
       </div>
       <div class="chevron">⌄</div>
     </div>
@@ -2956,7 +2984,7 @@ html.fx-motion .top-nav.fx-nav-scrolled::after{ animation:none; }
     <div class="card-head has-body">
       <div class="head-left">
         <span class="card-tag">Website · Cinematic car showcase</span>
-        <h2 class="card-title">The City</h2>
+        <h3 class="card-title">The City</h3>
       </div>
       <div class="chevron">⌄</div>
     </div>
@@ -2995,7 +3023,7 @@ html.fx-motion .top-nav.fx-nav-scrolled::after{ animation:none; }
     <div class="card-head has-body">
       <div class="head-left">
         <span class="card-tag">Website · My AI automation business</span>
-        <h2 class="card-title">KlarkyyTech</h2>
+        <h3 class="card-title">KlarkyyTech</h3>
       </div>
       <div class="chevron">⌄</div>
     </div>
@@ -3034,7 +3062,7 @@ html.fx-motion .top-nav.fx-nav-scrolled::after{ animation:none; }
     <div class="card-head has-body">
       <div class="head-left">
         <span class="card-tag">Website · Premium burger restaurant</span>
-        <h2 class="card-title">FlameBite</h2>
+        <h3 class="card-title">FlameBite</h3>
       </div>
       <div class="chevron">⌄</div>
     </div>
@@ -3073,7 +3101,7 @@ html.fx-motion .top-nav.fx-nav-scrolled::after{ animation:none; }
     <div class="card-head has-body">
       <div class="head-left">
         <span class="card-tag">Website · Laptops &amp; PC store</span>
-        <h2 class="card-title">CoreTech</h2>
+        <h3 class="card-title">CoreTech</h3>
       </div>
       <div class="chevron">⌄</div>
     </div>
@@ -3112,7 +3140,7 @@ html.fx-motion .top-nav.fx-nav-scrolled::after{ animation:none; }
     <div class="card-head has-body">
       <div class="head-left">
         <span class="card-tag">Website · Car dealership</span>
-        <h2 class="card-title">Apex Motors</h2>
+        <h3 class="card-title">Apex Motors</h3>
       </div>
       <div class="chevron">⌄</div>
     </div>
@@ -3151,7 +3179,7 @@ html.fx-motion .top-nav.fx-nav-scrolled::after{ animation:none; }
     <div class="card-head has-body">
       <div class="head-left">
         <span class="card-tag">Website · Sports gear store</span>
-        <h2 class="card-title">Apex Athletics</h2>
+        <h3 class="card-title">Apex Athletics</h3>
       </div>
       <div class="chevron">⌄</div>
     </div>
@@ -3189,7 +3217,7 @@ html.fx-motion .top-nav.fx-nav-scrolled::after{ animation:none; }
     <div class="card-head has-body">
       <div class="head-left">
         <span class="card-tag">Website · Headwear store</span>
-        <h2 class="card-title">PeakCap Co.</h2>
+        <h3 class="card-title">PeakCap Co.</h3>
       </div>
       <div class="chevron">⌄</div>
     </div>
@@ -3227,7 +3255,7 @@ html.fx-motion .top-nav.fx-nav-scrolled::after{ animation:none; }
     <div class="card-head has-body">
       <div class="head-left">
         <span class="card-tag">Website · Multi-brand clothing store</span>
-        <h2 class="card-title">Thread &amp; Form</h2>
+        <h3 class="card-title">Thread &amp; Form</h3>
       </div>
       <div class="chevron">⌄</div>
     </div>
@@ -3265,7 +3293,7 @@ html.fx-motion .top-nav.fx-nav-scrolled::after{ animation:none; }
     <div class="card-head has-body">
       <div class="head-left">
         <span class="card-tag">Website · Footwear store</span>
-        <h2 class="card-title">SoleForge</h2>
+        <h3 class="card-title">SoleForge</h3>
       </div>
       <div class="chevron">⌄</div>
     </div>
@@ -3301,15 +3329,12 @@ html.fx-motion .top-nav.fx-nav-scrolled::after{ animation:none; }
 
 </div>
 </div><!-- /projects-zone -->
+<p class="mid-cta">Want something like this for your business? <a class="hero-cta primary" href="#book">Book a free 30-min call</a></p>
 
 <div class="websites-section reveal" id="dashboards">
   <h2>Dashboards</h2>
   <p class="websites-sub">Live dashboards I've built on top of n8n automations. Client dashboards are demo copies with sample data, so client information stays private.</p>
   <div class="websites-grid">
-    <a class="site-tile" href="https://web-projects-af0.pages.dev/dashboards/sales-tracker.html" target="_blank" rel="noopener">
-      <div class="site-shot"><img src="dashboards/dash-sales-tracker.webp" alt="Sales Call Tracker dashboard" loading="lazy"><span class="site-live">Demo ↗</span></div>
-      <div class="site-info"><span class="site-type">Sales calls · coaching business</span><h3>Sales Call Tracker</h3><p>Tracks every booked sales call: who showed up, who bought, and how the month compares.</p></div>
-    </a>
     <a class="site-tile" href="https://web-projects-af0.pages.dev/dashboards/command-center.html" target="_blank" rel="noopener">
       <div class="site-shot"><img src="dashboards/dash-command-center.webp" alt="Sales Command Center dashboard" loading="lazy"><span class="site-live">Demo ↗</span></div>
       <div class="site-info"><span class="site-type">Sales calls + Instagram leads</span><h3>Sales Command Center</h3><p>Instagram DM leads and booked sales calls side by side, from first DM to closed deal.</p></div>
@@ -3318,17 +3343,9 @@ html.fx-motion .top-nav.fx-nav-scrolled::after{ animation:none; }
       <div class="site-shot"><img src="dashboards/dash-ig-lead-pipeline.webp" alt="IG Lead Pipeline dashboard" loading="lazy"><span class="site-live">Demo ↗</span></div>
       <div class="site-info"><span class="site-type">Instagram DM setting · ManyChat</span><h3>IG Lead Pipeline</h3><p>Tracks every Instagram DM lead a setter team works in ManyChat, from first message to booked call.</p></div>
     </a>
-    <a class="site-tile" href="https://web-projects-af0.pages.dev/dashboards/recruiting-tracker.html" target="_blank" rel="noopener">
-      <div class="site-shot"><img src="dashboards/dash-recruiting-tracker.webp" alt="Automated Recruiting Tracker &amp; Interview Scoring dashboard" loading="lazy"><span class="site-live">Demo ↗</span></div>
-      <div class="site-info"><span class="site-type">Recruiting · AI interview scoring</span><h3>Automated Recruiting Tracker &amp; Interview Scoring</h3><p>Logs every application automatically and scores every interview from its transcript.</p></div>
-    </a>
     <a class="site-tile" href="https://web-projects-af0.pages.dev/dashboards/support-triage.html" target="_blank" rel="noopener">
       <div class="site-shot"><img src="dashboards/dash-support-triage.webp" alt="Support Triage Desk dashboard" loading="lazy"><span class="site-live">Demo ↗</span></div>
       <div class="site-info"><span class="site-type">AI customer support</span><h3>Support Triage Desk</h3><p>Sorts incoming support emails with AI and drafts a reply for a person to check and send.</p></div>
-    </a>
-    <a class="site-tile" href="demo.html" target="_blank" rel="noopener">
-      <div class="site-shot"><img src="dashboards/dash-klarkyytech.webp" alt="Lead Intelligence dashboard" loading="lazy"><span class="site-live">Demo ↗</span></div>
-      <div class="site-info"><span class="site-type">Lead generation &amp; outreach</span><h3>Lead Intelligence</h3><p>Finds local businesses with weak websites, scores them with AI and runs the email outreach.</p></div>
     </a>
     <a class="site-tile" href="https://web-projects-af0.pages.dev/dashboards/marketing-ledger.html" target="_blank" rel="noopener">
       <div class="site-shot"><img src="dashboards/dash-marketing-ledger.webp" alt="Marketing Ledger dashboard" loading="lazy"><span class="site-live">Demo ↗</span></div>
@@ -3338,12 +3355,24 @@ html.fx-motion .top-nav.fx-nav-scrolled::after{ animation:none; }
       <div class="site-shot"><img src="dashboards/dash-lead-signal.webp" alt="Lead Signal dashboard" loading="lazy"><span class="site-live">Demo ↗</span></div>
       <div class="site-info"><span class="site-type">Prospect CRM · ad agency</span><h3>Lead Signal</h3><p>Ranks prospects for a Meta ads agency by how much they would gain from running ads.</p></div>
     </a>
+    <a class="site-tile" href="https://web-projects-af0.pages.dev/dashboards/sales-tracker.html" target="_blank" rel="noopener">
+      <div class="site-shot"><img src="dashboards/dash-sales-tracker.webp" alt="Sales Call Tracker dashboard" loading="lazy"><span class="site-live">Demo ↗</span></div>
+      <div class="site-info"><span class="site-type">Sales calls · coaching business</span><h3>Sales Call Tracker</h3><p>Tracks every booked sales call: who showed up, who bought, and how the month compares.</p></div>
+    </a>
+    <a class="site-tile" href="https://web-projects-af0.pages.dev/dashboards/recruiting-tracker.html" target="_blank" rel="noopener">
+      <div class="site-shot"><img src="dashboards/dash-recruiting-tracker.webp" alt="Automated Recruiting Tracker &amp; Interview Scoring dashboard" loading="lazy"><span class="site-live">Demo ↗</span></div>
+      <div class="site-info"><span class="site-type">Recruiting · AI interview scoring</span><h3>Automated Recruiting Tracker &amp; Interview Scoring</h3><p>Logs every application automatically and scores every interview from its transcript.</p></div>
+    </a>
+    <a class="site-tile" href="demo.html" target="_blank" rel="noopener">
+      <div class="site-shot"><img src="dashboards/dash-klarkyytech.webp" alt="Lead Intelligence dashboard" loading="lazy"><span class="site-live">Demo ↗</span></div>
+      <div class="site-info"><span class="site-type">Lead generation &amp; outreach</span><h3>Lead Intelligence</h3><p>Finds local businesses with weak websites, scores them with AI and runs the email outreach.</p></div>
+    </a>
     <a class="site-tile" href="https://job-optimizer.pages.dev/" target="_blank" rel="noopener">
       <div class="site-shot"><img src="dashboards/dash-job-optimizer.webp" alt="Job Optimizer Board dashboard" loading="lazy"><span class="site-live">Live ↗</span></div>
       <div class="site-info"><span class="site-type">AI job search · my own job hunt</span><h3>Job Optimizer Board</h3><p>An AI agent searches five job boards, scores every role against my portfolio and drafts the applications for me to approve.</p></div>
     </a>
   </div>
-  <p class="websites-more"><a class="hero-cta ghost" href="https://web-projects-af0.pages.dev/#dashboards" target="_blank" rel="noopener">See the full showcase ↗</a></p>
+  <p class="websites-more"><a class="hero-cta ghost" href="https://web-projects-af0.pages.dev/#dashboards" target="_blank" rel="noopener" data-see="dashboards">See all dashboards ↗</a></p>
 </div>
 
 <div class="websites-section reveal" id="websites">
@@ -3399,17 +3428,17 @@ html.fx-motion .top-nav.fx-nav-scrolled::after{ animation:none; }
       <div class="site-info"><span class="site-type">Footwear store</span><h3>SoleForge</h3><p>Shop by category and size, saved cart</p><span class="site-url">soleforge.pages.dev</span></div>
     </a>
   </div>
-  <p class="websites-more"><a class="hero-cta ghost" href="https://web-projects-af0.pages.dev/" target="_blank" rel="noopener">See the full showcase ↗</a></p>
+  <p class="websites-more"><a class="hero-cta ghost" href="https://web-projects-af0.pages.dev/" target="_blank" rel="noopener" data-see="websites">See all websites ↗</a></p>
 </div>
 
 <div class="about-section reveal">
   <h2>About Me</h2>
   <p>I'm Klark John Cabungcal, an automation engineer and technical operations specialist. <span class="hl">For over 6 years</span>, I've operated and maintained the <span class="hl">SCADA-controlled Baggage Handling System</span> at NAIA Terminal 3, across four employers on the same critical infrastructure (BEUMER Group, MSV Construction, Xplore Phil. Inc., and currently Levlar), monitoring sorter status, diagnosing conveyor and check-in faults, and keeping a real, high-stakes system running.</p>
-  <p>In parallel, I taught myself n8n, Make.com, and Zapier, <span class="hl">got certified in all three</span>, and started building AI-integrated automations that connect CRMs, forms, and messaging platforms into <span class="hl">workflows that run unattended</span>. I got into it because I kept noticing the same pattern in both worlds, industrial and digital: repetitive processes that break down when a human has to remember every step, and reliable systems when the process is <span class="hl">built right the first time</span>.</p>
+  <p>In parallel, I taught myself n8n, Make.com, and Zapier, <span class="hl">completed training in all three</span>, and started building AI-integrated automations that connect CRMs, forms, and messaging platforms into <span class="hl">workflows that run unattended</span>. I got into it because I kept noticing the same pattern in both worlds, industrial and digital: repetitive processes that break down when a human has to remember every step, and reliable systems when the process is <span class="hl">built right the first time</span>.</p>
   <p>I also run <a class="inline-link" href="klarkyytech/" target="_blank" rel="noopener">KlarkyyTech</a>, my AI automation business, where small businesses can see what I build for them and get in touch.</p>
   <p class="about-video"><a class="hero-cta ghost" href="https://klark-intro.pages.dev/" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> Watch my 2-minute intro</a></p>
   <p>I'm currently <span class="hl">open to freelance automation projects and full-time opportunities</span>. If you have a repetitive process eating up your team's time, I'd like to hear about it.</p>
-  <p class="about-edu"><strong>Education:</strong> Bachelor of Science in Information Technology</p>
+  <p class="about-edu"><strong>Education:</strong> Bachelor of Science in Information Technology · NCII certificates in Technical Drafting and Electrical Installation &amp; Maintenance (2019)</p>
 </div>
 
 <div class="services-section reveal">
@@ -3552,20 +3581,6 @@ html.fx-motion .top-nav.fx-nav-scrolled::after{ animation:none; }
         <div class="cert-date">May 19, 2026</div>
       </div>
     </div>
-    <div class="cert-float" style="--f:5">
-      <div class="cert-card">
-        <h3>Technical Drafting NCII</h3>
-        <div class="cert-org">All Business Computer Center Phils. Inc.</div>
-        <div class="cert-date">Sep 11 to Oct 7, 2019</div>
-      </div>
-    </div>
-    <div class="cert-float" style="--f:6">
-      <div class="cert-card">
-        <h3>Electrical Installation and Maintenance NCII</h3>
-        <div class="cert-org">Concept Institute for Career Enhancement, Inc.</div>
-        <div class="cert-date">Jun 4 to Jul 10, 2019</div>
-      </div>
-    </div>
   </div>
 </div>
 
@@ -3656,30 +3671,9 @@ html.fx-motion .top-nav.fx-nav-scrolled::after{ animation:none; }
 
 
 
-<div class="booking-section reveal">
-  <h2>Book a Free 30-Min Call</h2>
-  <p>Let's talk through what you need automated: no pressure, just a quick conversation about your process and whether I'm a good fit to help.</p>
-  <div class="booking-frame-wrap" id="bookingWrap">
-    <div class="book-card">
-      <div class="book-card-head">
-        <img class="book-avatar" src="profile-photo.webp" alt="" width="56" height="56" loading="lazy">
-        <div><p class="book-name">Klark John Cabungcal</p><p class="book-meta">Free 30-minute call · pick any open slot</p></div>
-      </div>
-      <ul class="book-points">
-        <li>Walk me through one process that eats your team's time</li>
-        <li>I'll tell you whether it can be automated and roughly what it takes</li>
-        <li>No pitch, no obligation</li>
-      </ul>
-      <button type="button" class="hero-cta primary book-open" id="bookOpen">See available times</button>
-      <p class="book-note">Opens my Calendly calendar right here.</p>
-    </div>
-  </div>
-  <p class="booking-fallback">Calendar not loading? <a class="inline-link" href="https://calendly.com/pungzuwangdu11" target="_blank" rel="noopener">Open my booking page ↗</a> or email <a class="inline-link" href="mailto:kj_klark@yahoo.com">kj_klark@yahoo.com</a></p>
-</div>
-
 <div class="contact-section reveal">
-  <h2>Let's Collaborate</h2>
-  <p>Ready to automate your business? Get in touch and let's discuss your project.</p>
+  <h2>Contact</h2>
+  <p>Prefer to write? Tell me what you'd like automated and I'll reply by email. Or book a call below.</p>
   <div class="contact-line">
     <a href="mailto:kj_klark@yahoo.com">
       <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
@@ -3687,7 +3681,7 @@ html.fx-motion .top-nav.fx-nav-scrolled::after{ animation:none; }
     </a>
     <a href="tel:+639653923930">
       <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
-      0965 392 3930
+      +63 965 392 3930
     </a>
     <span class="addr">
       <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
@@ -3708,7 +3702,29 @@ html.fx-motion .top-nav.fx-nav-scrolled::after{ animation:none; }
   </form>
 </div>
 
+<div class="booking-section reveal">
+  <h2>Book a Free 30-Min Call</h2>
+  <p>Let's talk through what you need automated: no pressure, just a quick conversation about your process and whether I'm a good fit to help.</p>
+  <div class="booking-frame-wrap" id="bookingWrap">
+    <div class="book-card">
+      <div class="book-card-head">
+        <img class="book-avatar" src="profile-photo.webp" alt="" width="56" height="56" loading="lazy">
+        <div><p class="book-name">Klark John Cabungcal</p><p class="book-meta">Free 30-minute call · pick any open slot</p></div>
+      </div>
+      <ul class="book-points">
+        <li>Walk me through one process that eats your team's time</li>
+        <li>I'll tell you whether it can be automated and roughly what it takes</li>
+        <li>No pitch, no obligation</li>
+      </ul>
+      <button type="button" class="hero-cta primary book-open" id="bookOpen">See available times</button>
+      <p class="book-note">Opens my Calendly calendar right here.</p>
+    </div>
+  </div>
+  <p class="booking-fallback">Prefer a direct link? <a class="inline-link" href="https://calendly.com/pungzuwangdu11" target="_blank" rel="noopener">Open my booking page ↗</a> or email <a class="inline-link" href="mailto:kj_klark@yahoo.com">kj_klark@yahoo.com</a></p>
+</div>
+
 </main>
+<a class="m-book" href="#book" aria-hidden="true" tabindex="-1">Book a free 30-min call</a>
 <footer class="footer">
   <div class="social-row footer-social">
     <a class="social-btn outline" href="https://www.linkedin.com/in/klark-john-cabungcal-205723249/" target="_blank" rel="noopener">
@@ -3735,6 +3751,52 @@ html.fx-motion .top-nav.fx-nav-scrolled::after{ animation:none; }
 </div>
 
 <script>
+  // ===== 2026-12-21 (impeccable critique): one home per item, counts from the page itself =====
+  (function(){
+    const wrap = document.getElementById('cardWrap'); if(!wrap) return;
+    // websites live in the Websites section only; the project list is automations
+    wrap.querySelectorAll(':scope > .card[data-platform="web"]').forEach(c => c.remove());
+    const cards = [...wrap.querySelectorAll(':scope > .card')];
+    const setNum = (sel, n) => { const e = document.querySelector(sel); if(e){ e.dataset.target = n; e.textContent = n + (e.dataset.suffix || ''); } };
+    setNum('.stat-num[data-count="auto"]', cards.length);
+    setNum('.stat-num[data-count="web"]', document.querySelectorAll('#websites .websites-grid > .site-tile').length);
+    document.querySelectorAll('#filterNav .filter-btn').forEach(b => {
+      const f = b.dataset.filter, c = b.querySelector('.filter-count'); if(!c) return;
+      c.textContent = '(' + (f === 'all' ? cards.length : cards.filter(x => x.dataset.platform === f || x.dataset.client === f).length) + ')';
+    });
+    document.querySelectorAll('a[data-see]').forEach(a => {
+      const g = document.querySelector('#' + a.dataset.see + ' .websites-grid');
+      if(g) a.innerHTML = 'See all ' + g.children.length + ' ' + a.dataset.see + ' <span aria-hidden="true">↗</span>';
+    });
+  })();
+
+  // ===== open ONE case study (ring tile or service link) with a way back: Back button or Esc =====
+  window.openCaseSolo = function(card, o){
+    o = o || {};
+    const wrap = document.getElementById('cardWrap'); if(!wrap || !card) return;
+    document.querySelectorAll('#cardWrap .case-back').forEach(b => b.__close && b.__close(true));
+    if(card.classList.contains('hidden')){ const all = document.querySelector('#filterNav [data-filter="all"]'); if(all) all.click(); }
+    if(wrap.classList.contains('has-more') && !wrap.classList.contains('more-open')) card.classList.add('case-solo');
+    const head = card.querySelector('.card-head');
+    if(!card.classList.contains('open') && head) head.click();
+    const back = document.createElement('button'); back.type = 'button'; back.className = 'case-back';
+    back.textContent = '← ' + (o.label || 'Back');
+    card.prepend(back);
+    const onKey = e => { if(e.key === 'Escape' && !document.querySelector('#lightbox.open')) close(); };
+    function close(silent){
+      document.removeEventListener('keydown', onKey);
+      if(card.classList.contains('open') && head) head.click();
+      card.classList.remove('case-solo'); back.remove();
+      if(!silent && o.onBack) o.onBack();
+    }
+    back.__close = close;
+    back.addEventListener('click', () => close());
+    setTimeout(() => document.addEventListener('keydown', onKey), 0);
+    const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    setTimeout(() => { card.scrollIntoView({ behavior: rm ? 'auto' : 'smooth', block: 'start' }); back.focus({ preventScroll: true }); }, 60);
+  };
+</script>
+<script>
   document.getElementById('contactForm').addEventListener('submit', function(e){
     e.preventDefault();
     const name = document.getElementById('cf-name').value.trim();
@@ -3748,13 +3810,32 @@ html.fx-motion .top-nav.fx-nav-scrolled::after{ animation:none; }
       return;
     }
 
-    const to = 'kj_klark@yahoo.com';
-    const subject = encodeURIComponent('Project Inquiry from ' + name);
-    const body = encodeURIComponent(message + '\n\n— ' + name + ' (' + email + ')');
-    window.location.href = `mailto:${to}?subject=${subject}&body=${body}`;
-
-    status.textContent = 'Opening your email app…';
-    status.style.color = 'var(--accent2)';
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+      status.textContent = 'Please check your email address, it looks incomplete.';
+      status.style.color = '#e07a7a';
+      return;
+    }
+    const btn = document.getElementById('cf-submit'), form = this;
+    const mailto = 'mailto:kj_klark@yahoo.com?subject=' + encodeURIComponent('Project Inquiry from ' + name) +
+      '&body=' + encodeURIComponent(message + '\n\n— ' + name + ' (' + email + ')');
+    btn.disabled = true; btn.textContent = 'Sending…';
+    status.textContent = 'Sending your message…'; status.style.color = 'var(--muted)';
+    const save = window.klarkyySaveLead;
+    (save ? save({ name, email, service: 'Portfolio contact form', message, source: 'Portfolio contact form', added: new Date().toISOString() })
+          : Promise.resolve({ sent: false }))
+      .catch(() => ({ sent: false }))
+      .then(r => {
+        btn.disabled = false; btn.textContent = 'Send Message';
+        if(r && r.sent){
+          form.reset();
+          status.textContent = 'Thanks, ' + name.split(' ')[0] + '! Your message reached me. I\'ll reply to ' + email + '.';
+          status.style.color = 'var(--accent2)';
+        } else {
+          // nothing was lost: the form keeps the text, and the email link carries it
+          status.innerHTML = 'That didn\'t go through. Your text is still here. <a class="inline-link" href="' + mailto.replace(/"/g,'&quot;') + '">Send it by email instead</a> or write to kj_klark@yahoo.com.';
+          status.style.color = '#e07a7a';
+        }
+      });
   });
 
   document.querySelectorAll('.card').forEach(card => {
@@ -3836,7 +3917,7 @@ html.fx-motion .top-nav.fx-nav-scrolled::after{ animation:none; }
     makeMore(document.querySelector('#dashboards .websites-grid'), 3, 'Show all {n} dashboards');
     // projects: delivered client work first, then the strongest demos
     const wrap = document.getElementById('cardWrap');
-    ['c13','c1','c4','c26','c25','c12','c11','c9'].forEach(id => { const c = wrap.querySelector('.card[data-id="' + id + '"]'); if(c) wrap.prepend(c); });
+    ['c13','c1','c12','c4','c26','c25','c11','c9'].forEach(id => { const c = wrap.querySelector('.card[data-id="' + id + '"]'); if(c) wrap.prepend(c); });
     makeMore(wrap, 6, 'Show all {n} projects');
   })();
 
@@ -3983,7 +4064,7 @@ html.fx-motion .top-nav.fx-nav-scrolled::after{ animation:none; }
           el.classList.add('visible');
           observer.unobserve(el);
         });
-    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    }, { threshold: 0.05, rootMargin: '0px 0px 6% 0px' });
 
     revealEls.forEach(el => observer.observe(el));
   })();
@@ -4138,7 +4219,9 @@ html.fx-motion .top-nav.fx-nav-scrolled::after{ animation:none; }
 
     // example questions rotate in the placeholder; always a full, readable question (static if reduced motion)
     if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const examples = ['Ask me about my work…', 'What can you automate for my business?', 'How would n8n save me time?', 'Can you build my website?'];
+    const examples = innerWidth <= 480
+      ? ['Ask me about my work…', 'What can you automate?', 'How would n8n save me time?', 'Can you build my website?']
+      : ['Ask me about my work…', 'What can you automate for my business?', 'How would n8n save me time?', 'Can you build my website?'];
     let p = 0;
     setInterval(() => {
       if(document.activeElement === input || input.value || document.hidden) return;
@@ -4149,9 +4232,9 @@ html.fx-motion .top-nav.fx-nav-scrolled::after{ animation:none; }
 </script>
 <!-- 3D + motion layer (fx/): hero workflow network, scroll motion, card tilt -->
 <script src="fx/hero-network.js?v=20261211" defer></script>
-<script src="fx/ring.js?v=20261126l" defer></script>
-<script src="fx/about.js?v=20261126c" defer></script>
-<script src="fx/services.js?v=20261126c" defer></script>
+<script src="fx/ring.js?v=20261221" defer></script>
+<script src="fx/about.js?v=20261221" defer></script>
+<script src="fx/services.js?v=20261221" defer></script>
 <script src="fx/motion.js?v=20261126g" defer></script>
 <script src="fx/tilt.js" defer></script>
 <script src="klarkyytech-chat.js" defer></script>
@@ -4169,7 +4252,9 @@ f.addEventListener('scroll',k,{passive:true});addEventListener('resize',k,{passi
 (function(){var w=document.getElementById('bookingWrap'),b=document.getElementById('bookOpen');if(!w||!b)return;
 function open(focus){if(w.classList.contains('cal-open'))return;w.classList.add('cal-open');
 var f=document.createElement('iframe');f.src='https://calendly.com/pungzuwangdu11?hide_gdpr_banner=1';f.title='Book a call with Klark (Calendly)';
-w.innerHTML='';w.appendChild(f);if(focus)f.focus();}
+w.innerHTML='<div class="cal-loading" role="status"><span class="cal-spin" aria-hidden="true"></span>Loading Klark\u2019s calendar\u2026</div>';
+f.addEventListener('load',function(){w.classList.add('cal-ready');});setTimeout(function(){w.classList.add('cal-ready');},12000);
+w.appendChild(f);if(focus)f.focus();}
 b.addEventListener('click',function(){open(true);});
 document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('a[href="#book"]'))open(false);});
 if(location.hash==='#book')open(false);})();
@@ -4194,9 +4279,10 @@ addEventListener('scroll',function(){if(!q){q=true;requestAnimationFrame(upd);}}
 <script>
 /* "Read the case study" links (services): open the project list if collapsed, open that card, scroll to it */
 (function(){
-function openCase(id){
+function openCase(id, link){
   var wrap=document.getElementById('cardWrap'); if(!wrap) return false;
   var card=wrap.querySelector('.card[data-id="'+id+'"]'); if(!card) return false;
+  if(window.openCaseSolo){ window.openCaseSolo(card,{label:'Back to services', onBack:function(){ if(link){ link.scrollIntoView({block:'center'}); link.focus({preventScroll:true}); } }}); return true; }
   if(card.classList.contains('hidden')){ var all=document.querySelector('#filterNav [data-filter="all"]'); if(all) all.click(); }
   if(wrap.classList.contains('has-more') && !wrap.classList.contains('more-open')){
     var row=wrap.nextElementSibling, b=row && row.classList.contains('show-more-row') && row.querySelector('button');
@@ -4209,7 +4295,7 @@ function openCase(id){
 }
 document.addEventListener('click',function(e){
   var a=e.target.closest && e.target.closest('a[data-case]'); if(!a) return;
-  if(openCase(a.getAttribute('data-case'))) e.preventDefault();
+  if(openCase(a.getAttribute('data-case'), a)) e.preventDefault();
 });
 })();
 </script>
@@ -4266,6 +4352,37 @@ function frame(){
 function onScroll(){ if(!raf) raf=requestAnimationFrame(frame); }
 geo(); frame(); addEventListener('scroll',onScroll,{passive:true}); addEventListener('resize',function(){ geo(); last=-1; onScroll(); });
 })();
+</script>
+<script>
+/* 2026-12-21 (impeccable critique) */
+document.addEventListener('DOMContentLoaded', function(){
+  var root = document.documentElement;
+  // F20: the chat is Klark's assistant here, and it can hand off to the calendar
+  var win = document.getElementById('klark-chat-window'), lau = document.getElementById('klark-chat-launcher'), cls = document.getElementById('klark-close');
+  var nm = win && win.querySelector('.klark-head strong'); if(nm) nm.textContent = "Klark's assistant";
+  if(win) win.setAttribute('aria-label', "Klark's chat assistant");
+  if(lau){ var fix = function(){ var l = lau.getAttribute('aria-label') || ''; if(/KlarkyyTech/.test(l)) lau.setAttribute('aria-label', l.replace('KlarkyyTech', "Klark's")); };
+    fix(); new MutationObserver(fix).observe(lau, { attributes:true, attributeFilter:['aria-label'] }); }
+  function toBook(){ if(cls) cls.click(); var a = document.querySelector('.booking-section .book-open'); location.hash = '#book'; if(a) a.click(); }
+  if(cls){ var bk = document.createElement('a'); bk.href = '#book'; bk.className = 'klark-book'; bk.textContent = 'Book a call';
+    bk.addEventListener('click', function(e){ e.preventDefault(); toBook(); }); cls.before(bk); }
+  var msgs = document.getElementById('klark-chat-messages');
+  if(msgs) new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(function(n){
+    if(n.classList && n.classList.contains('klark-quick') && !n.querySelector('.klark-quick-book')){
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'klark-quick-book'; b.textContent = 'Book a free call';
+      b.addEventListener('click', toBook); n.prepend(b);
+    } }); }); }).observe(msgs, { childList:true });
+  if(!('IntersectionObserver' in window)) return;
+  // F8: one way to ask in the hero; the floating chat button appears once the hero ask box is gone
+  var ask = document.querySelector('.ai-ask-wrap');
+  if(ask) new IntersectionObserver(function(es){ root.classList.toggle('ask-on', es[0].isIntersecting); }).observe(ask);
+  // F21: phone booking bar in thumb reach, between the hero buttons and the contact form (so it never covers Send)
+  var row = document.querySelector('.hero-cta-row'), book = document.querySelector('.contact-section') || document.querySelector('.booking-section'), mb = document.querySelector('.m-book');
+  if(row && book && mb){ var q = 0;
+    var u = function(){ q = 0; var on = innerWidth <= 760 && row.getBoundingClientRect().bottom < 0 && book.getBoundingClientRect().top > innerHeight * 0.9;
+      if(on !== root.classList.contains('mbar')){ root.classList.toggle('mbar', on); mb.setAttribute('aria-hidden', String(!on)); mb.tabIndex = on ? 0 : -1; } };
+    addEventListener('scroll', function(){ if(!q) q = requestAnimationFrame(u); }, { passive:true }); addEventListener('resize', u, { passive:true }); u(); }
+});
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3541101652d54b6b939604b00dcb4918"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
